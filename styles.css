@@ -290,7 +290,7 @@ em { font-style: italic; font-family: var(--display); font-weight: 400; }
 .project:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
 .project:hover::before { transform: scale(1.4); opacity: .22; }
 .project > * { position: relative; }
-.project:first-child { grid-column: span 2; }
+.project.featured { grid-column: span 2; }
 .p-idx { font-size: 12px; color: var(--mute); }
 .p-cat { display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .05em; color: var(--c); }
 .p-title { font-family: var(--display); font-weight: 700; font-size: clamp(28px, 3vw, 40px); letter-spacing: -.03em; line-height: 1.05; margin-top: 4px; }
@@ -509,7 +509,7 @@ span.p-link { background: transparent; color: var(--dim); border: 1px dashed var
 }
 @media (max-width: 860px) {
   .principles, .boards, .project-list { grid-template-columns: 1fr; }
-  .project:first-child { grid-column: auto; }
+  .project.featured { grid-column: auto; }
   .contact-grid { grid-template-columns: 1fr; }
   .readout { grid-template-columns: repeat(2, 1fr); }
   .facts { grid-template-columns: 1fr; }
@@ -607,3 +607,9 @@ span.p-link { background: transparent; color: var(--dim); border: 1px dashed var
 @keyframes shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* project link row (live site + GitHub) */
+.p-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+.p-links .p-link { margin-top: 0; }
+a.p-link.live { background: var(--grad); background-size: 200% 100%; box-shadow: 0 8px 20px -8px rgba(236,72,153,.55); }
+a.p-link.live:hover { background: var(--grad); background-position: 100% 0; }

@@ -11,11 +11,21 @@ const CONTACT_EMAIL = "mudiyalasanith2006@gmail.com";
 
 const PROJECTS = [
   {
+    title: "QR Studio",
+    category: "Web app · Live product",
+    desc: "A calm, private QR code studio — free, no sign-up, no ads. 33 content types (links, Wi-Fi, vCards, UPI, events, menus), full styling with gradients, logos and frames, and every code decoded back to verify it scans. Exports PNG, SVG and PDF, with bulk CSV generation and optional dynamic codes — all generated in your browser.",
+    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Turso"],
+    link: "https://github.com/sanithreddy06/qr-studio",
+    live: "https://qr.saisanith.in",
+    featured: true,
+  },
+  {
     title: "CodeLens",
     category: "AI · Developer tool",
     desc: "An AI-powered tool for exploring codebases — it explains code and its structure, detects errors and suggests optimizations.",
     tags: ["React", "Node.js", "AI", "GitHub API"],
     link: "https://github.com/sanithreddy06/AI-Powered-Codebase-Understanding-and-Exploration-Tool",
+    featured: true,
   },
   {
     title: "Smart Waste Classification",
@@ -70,7 +80,7 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 
 /* ---------- render projects ---------- */
 $("#projectList").innerHTML = PROJECTS.map((p, i) => `
-  <article class="project reveal">
+  <article class="project reveal${p.featured ? " featured" : ""}">
     <span class="p-idx">${pad(i + 1)} / ${pad(PROJECTS.length)}</span>
     <div>
       <span class="p-cat">${p.category}</span>
@@ -80,11 +90,14 @@ $("#projectList").innerHTML = PROJECTS.map((p, i) => `
       <p class="p-desc">${p.desc}</p>
       <div class="p-tags">${p.tags.map(t => `<span>${t}</span>`).join("")}</div>
     </div>
-    ${p.link
-      ? `<a class="p-link" href="${p.link}" target="_blank" rel="noopener">GitHub ↗</a>`
-      : p.labLink
-        ? `<a class="p-link" href="#lab">Try demo ↓</a>`
-        : `<span class="p-link">${p.note || "Academic project"}</span>`}
+    <div class="p-links">
+      ${p.live ? `<a class="p-link live" href="${p.live}" target="_blank" rel="noopener">Open live site ↗</a>` : ""}
+      ${p.link
+        ? `<a class="p-link" href="${p.link}" target="_blank" rel="noopener">GitHub ↗</a>`
+        : p.labLink
+          ? `<a class="p-link" href="#lab">Try demo ↓</a>`
+          : `<span class="p-link">${p.note || "Academic project"}</span>`}
+    </div>
   </article>`).join("");
 
 /* ---------- render hackathons ---------- */
