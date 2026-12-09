@@ -20,6 +20,15 @@ const PROJECTS = [
     featured: true,
   },
   {
+    title: "Saisanith Tools",
+    category: "Web app · Live product",
+    desc: "300+ free, private browser tools in 12 studios — PDF, image, audio, documents, data, archives, colour, developer utilities and everyday calculators. Files are processed on your device and never uploaded, with no sign-up, ads or limits. Heavy libraries load only when a tool needs them, and the site installs as an app (PWA).",
+    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "WebAssembly", "PWA"],
+    link: "https://github.com/sanithreddy06/tools",
+    live: "https://tools.saisanith.in",
+    featured: true,
+  },
+  {
     title: "CodeLens",
     category: "AI · Developer tool",
     desc: "An AI-powered tool for exploring codebases — it explains code and its structure, detects errors and suggests optimizations.",
